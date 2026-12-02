@@ -106,20 +106,22 @@ const PersonalInformation = ({
                             Profile Image
                         </Label>
 
-                        <div className="flex min-h-16 items-center">
+                        <div className="flex min-h-11 items-center">
                             {user?.profileImage ? (
                                 <img
                                     src={user.profileImage}
                                     alt={user.fullName || "Profile"}
-                                    className="h-16 w-16 rounded-full border border-slate-200 object-cover"
+                                    className="h-11 w-11 rounded-full border border-slate-200 object-cover shadow-sm"
                                 />
                             ) : (
-                                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-200 bg-slate-50">
-                                    <User className="h-8 w-8 text-slate-400" />
+                                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-slate-50">
+                                    <User className="h-5 w-5 text-slate-400" />
                                 </div>
                             )}
                         </div>
                     </div>
+
+
                 </div>
             </CardContent>
         </Card>

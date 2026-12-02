@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/ca
 import { User } from 'lucide-react'
 import { Label } from '../../components/ui/label'
 import { Input } from '../../components/ui/input'
+import { ShieldCheck } from 'lucide-react'
 
 const AccountSecurityCard = ({
     user,
@@ -14,7 +15,7 @@ const AccountSecurityCard = ({
         <Card className="border-slate-200 shadow-sm">
             <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
-                    <User className="h-4 w-4" />
+                    <ShieldCheck className="h-4 w-4" />
                     Account Security
                 </CardTitle>
             </CardHeader>
