@@ -12,6 +12,8 @@ import { Badge } from '../../components/ui/badge'
 import { Separator } from '../../components/ui/separator'
 import { Link } from 'react-router-dom'
 
+export const PIPELINE = ["PENDING", "REVIEWING", "SHORTLISTED", "INTERVIEW SCHEDULED", "HIRED", "REJECTED"]
+
 const ApplicationCard = ({ app }) => {
     const job = app.job;
     const location = [job.city, job.state, job.country].filter(Boolean).join(", ");
