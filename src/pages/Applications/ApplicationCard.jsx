@@ -11,6 +11,7 @@ import { Clock } from 'lucide-react'
 import { Badge } from '../../components/ui/badge'
 import { Separator } from '../../components/ui/separator'
 import { Link } from 'react-router-dom'
+import { ExternalLink } from 'lucide-react'
 
 export const PIPELINE = ["PENDING", "REVIEWING", "SHORTLISTED", "INTERVIEW SCHEDULED", "HIRED", "REJECTED"]
 
@@ -73,7 +74,7 @@ const ApplicationCard = ({ app }) => {
 
                             <>
                                 <Separator className={"mt-4 mb-3"} />
-                                <div className='flex items-center justify-between'>
+                                <div className='flex items-center justify-between w-full'>
                                     <div className='flex items-center gap-3 text-xs text-muted-foreground'>
                                         <span className='flex items-center gap-1'>
                                             <Users className='h-3.5 w-3.5' />
@@ -83,8 +84,17 @@ const ApplicationCard = ({ app }) => {
                                             {job.openings} openings
                                         </span>
                                     </div>
-
+                                    <div className='flex items-center'>
+                                        <Button variant='ghost'>
+                                            <ExternalLink className='h-3.5 w-3.5 mr-1' />
+                                            View Job
+                                        </Button>
+                                        <Button className='text-red-500' variant='ghost'>
+                                            Withdraw
+                                        </Button>
+                                    </div>
                                 </div>
+
                             </>
 
                         </div>
