@@ -5,9 +5,12 @@ import { Briefcase } from 'lucide-react'
 import { TrendingUp } from 'lucide-react'
 import { CheckCircle2 } from 'lucide-react'
 import { Users } from 'lucide-react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs'
+import { applications } from './dummyApplications'
+import ApplicationCard from './ApplicationCard'
 
 const Application = () => {
-
+    const [selectedTab, setSelectedTab] = React.useState('all')
     const stats = {
         total: 5,
         active: 4,
@@ -51,9 +54,20 @@ const Application = () => {
                     color={"text-primary bg-green-50"}
                 />
             </div>
-            <div className='bg-white rounded-lg shadow-sm p-4'>
-                <p className='text-slate-500 text-sm'>No applications found.</p>
-            </div>
+
+            {/* Tabs  */}
+            <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-4">
+                <TabsList className={'flex-wrap h-auto gap-2 bg-transparent border-0 p-0'}>
+                    <TabsTrigger value="all">All</TabsTrigger>
+                    <TabsTrigger value="active">Active</TabsTrigger>
+                    <TabsTrigger value="shortlisted">Shortlisted</TabsTrigger>
+                    <TabsTrigger value="hired">Hired</TabsTrigger>
+                    <TabsTrigger value="rejected">Closed</TabsTrigger>
+                </TabsList>
+                <TabsContent value={selectedTab}>
+                    {applications.map((item) => <ApplicationCard key={item.id} app={item} />)}
+                </TabsContent>
+            </Tabs>
         </div >
     )
 }
