@@ -7,6 +7,7 @@ import UserLayout from './Layout/UserLayout'
 import ApplyJob from './pages/ApplyNow/ApplyJob'
 import Profile from './pages/Profile/profile'
 import Application from './pages/Applications/Application'
+import SavedJobs from './pages/SavedJob/SavedJobs'
 
 function App() {
 
@@ -20,6 +21,8 @@ function App() {
           <Route path='/apply/:id' element={<ApplyJob />} />
           <Route path='/profile' element={<Profile />} />
           <Route path='/applications' element={<Application />} />
+          <Route path='/saved-jobs' element={<SavedJobs />} />
+
 
         </Route>
 

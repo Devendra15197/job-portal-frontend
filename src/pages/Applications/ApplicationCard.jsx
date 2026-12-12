@@ -89,7 +89,7 @@ const ApplicationCard = ({ app }) => {
                                             <ExternalLink className='h-3.5 w-3.5 mr-1' />
                                             View Job
                                         </Button>
-                                        <Button className='text-red-500' variant='ghost'>
+                                        <Button className='text-red-400' variant='ghost'>
                                             Withdraw
                                         </Button>
                                     </div>
