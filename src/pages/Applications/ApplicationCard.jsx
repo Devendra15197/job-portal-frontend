@@ -17,7 +17,7 @@ export const PIPELINE = ["PENDING", "REVIEWING", "SHORTLISTED", "INTERVIEW SCHED
 const ApplicationCard = ({ app }) => {
     const job = app.job;
     const location = [job.city, job.state, job.country].filter(Boolean).join(", ");
-
+    const myPipelineIndex = PIPELINE.indexOf(app.status);
     return (
         <div>
             <Card>
@@ -65,6 +65,10 @@ const ApplicationCard = ({ app }) => {
                                     <Clock className='h-4 w-4 shrink-0' />
                                     Posted on {job.createdAt?.split("T")[0]}
                                 </div>
+                            </div>
+
+                            <div className='flex flex-wrap gap-2'>
+                                {PIPELINE.map((item, index) => <div className={`h-1.5 rounded-full flex-1 transition-colors ${myPipelineIndex >= index ? 'bg-primary' : 'bg-slate-200'}`}></div>)}
                             </div>
 
                             <>
