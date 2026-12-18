@@ -1,11 +1,11 @@
 import { FileText } from 'lucide-react'
 import React from 'react'
-import ApplicationStateCard from './APplicationStateCard'
+import ApplicationStateCard from './ApplicationStateCard'
 import { Briefcase } from 'lucide-react'
 import { TrendingUp } from 'lucide-react'
 import { CheckCircle2 } from 'lucide-react'
 import { Users } from 'lucide-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../components/ui/tabs'
 import { applications } from './dummyApplications'
 import ApplicationCard from './ApplicationCard'
 

@@ -1,8 +1,8 @@
 import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card'
 import { User } from 'lucide-react'
-import { Label } from '../../components/ui/label'
-import { Input } from '../../components/ui/input'
+import { Label } from '../../../components/ui/label'
+import { Input } from '../../../components/ui/input'
 import { ShieldCheck } from 'lucide-react'
 
 const AccountSecurityCard = ({

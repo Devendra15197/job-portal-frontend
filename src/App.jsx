@@ -2,12 +2,11 @@ import './App.css'
 import Jobs from './pages/user/jobs/Jobs'
 import JobDeatails from './pages/user/jobs/JobDeatails'
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './pages/Navbar/Navbar'
 import UserLayout from './Layout/UserLayout'
-import ApplyJob from './pages/ApplyNow/ApplyJob'
-import Profile from './pages/Profile/profile'
-import Application from './pages/Applications/Application'
-import SavedJobs from './pages/SavedJob/SavedJobs'
+import ApplyJob from './pages/user/ApplyNow/ApplyJob'
+import Profile from './pages/user/Profile/Profile'
+import Application from './pages/user/Applications/Application'
+import SavedJobs from './pages/user/SavedJob/SavedJobs'
 
 function App() {
 

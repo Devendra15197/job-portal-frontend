@@ -1,5 +1,5 @@
 import React from 'react'
-import { Card, CardContent } from '../../components/ui/card'
+import { Card, CardContent } from '../../../components/ui/card'
 import { format } from 'date-fns'
 import { resumes } from './DummyResumes';
 

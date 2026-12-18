@@ -1,10 +1,10 @@
 import React from 'react'
-import { Card, CardContent } from '../../components/ui/card'
-import { Label } from '../../components/ui/label'
-import { Input } from '../../components/ui/input'
-import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover";
-import { Button } from '../../components/ui/button';
-import { Calendar } from '../../components/ui/calendar';
+import { Card, CardContent } from '../../../components/ui/card'
+import { Label } from '../../../components/ui/label'
+import { Input } from '../../../components/ui/input'
+import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/popover";
+import { Button } from '../../../components/ui/button';
+import { Calendar } from '../../../components/ui/calendar';
 import { CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
 

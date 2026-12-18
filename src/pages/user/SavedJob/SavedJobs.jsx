@@ -1,6 +1,6 @@
 import { Bookmark } from 'lucide-react'
 import React from 'react'
-import { Button } from '../../components/ui/button'
+import { Button } from '../../../components/ui/button'
 import { Briefcase } from 'lucide-react'
 import { saveJobs } from './DummySavedJobs'
 import SavedJobCard from './SavedJobCard'

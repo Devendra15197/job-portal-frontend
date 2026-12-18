@@ -1,10 +1,10 @@
 import { FileText } from 'lucide-react'
 import React from 'react'
-import { RadioGroup, RadioGroupItem } from '../../components/ui/radio-group'
-import { Card, CardContent } from '../../components/ui/card'
-import { Label } from '../../components/ui/label'
+import { RadioGroup, RadioGroupItem } from '../../../components/ui/radio-group'
+import { Card, CardContent } from '../../../components/ui/card'
+import { Label } from '../../../components/ui/label'
 import { resumes } from './DummyResumes'
-import { Button } from '../../components/ui/button'
+import { Button } from '../../../components/ui/button'
 import { Eye } from 'lucide-react'
 
 
