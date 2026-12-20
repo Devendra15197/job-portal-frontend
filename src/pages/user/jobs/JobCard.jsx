@@ -18,7 +18,7 @@ const JobCard = ({ job }) => {
     const location = [job.city, job.state, job.country].filter(Boolean).join(", ");
 
     return (
-        <Link to={'/jobs/${job.id}'}>
+        <Link to={`/jobs/${job.id}`} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
             <Card>
                 <CardContent className={"p-5"}>
                     <div className='flex items-start gap-4'>

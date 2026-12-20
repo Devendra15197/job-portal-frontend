@@ -39,8 +39,8 @@ const Jobs = () => {
   return (
     <div className='w-full'>
       {/* Hero Section */}
-      <section className='bg-linear-to-br from-primary via-blue-950 to-indigo-950 py-12 px-4 flex flex-col items-center justify-center text-center'>
-        <div className='min-w-4xl max-w-4xl max-auto text-center'>
+      <section className='bg-linear-to-br from-primary via-blue-950 to-indigo-950 px-4 py-14 text-center sm:py-16'>
+        <div className='mx-auto w-full max-w-4xl'>
           <div className='inline-flex items-center gap-2 text-white bg-white/15 rounded-full mb-4 text-sm py-1.5 px-3 backdrop-blur-sm'>
             <Sparkles className="h-4 w-4" />
             AI-Powered Job Portal
@@ -51,7 +51,7 @@ const Jobs = () => {
           </p>
 
           {/* AI Search Card */}
-          <div className='bg-white rounded-2xl shadow-xl p-4 space-y-3'>
+          <div className='space-y-3 rounded-2xl border border-white/50 bg-white p-4 text-left shadow-2xl shadow-slate-950/20 sm:p-5'>
 
             <div className='relative'>
               <Wand2 className="absolute left-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
@@ -60,15 +60,15 @@ const Jobs = () => {
                 onChange={(e) => setAiQuery(e.target.value)}
                 placeholder={"Describe the job you\'re looking for... \nE.g. Software Engineer with 5 years of experience in React and Node.js"
                 }
-                className='w-full resize-none rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-4 py-2.5 text-sm
-              text-slate-800 placeholder:text-slate-400 focus:outline-none  transition'/>
+                rows={3}
+                className='w-full resize-none rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-4 text-sm text-slate-800 placeholder:text-slate-400 transition focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100'/>
             </div>
 
             <div className='flex items-center justify-between'>
               <p className='text-xs text-slate-400'>
                 Tip: Ctrl + Enter to search
               </p>
-              <Button onClick={handleEnhance} className='rounded-xl px-6 py-6 cursor-pointer text-white text-sm font-medium transition'>
+              <Button onClick={handleEnhance} className='cursor-pointer rounded-xl px-5 text-sm font-medium text-white transition'>
                 <Wand2 className='h-4 w-4 mr-1.5' /> Search With AI
               </Button>
             </div>
@@ -77,10 +77,10 @@ const Jobs = () => {
       </section>
 
       <main className='flex flex-col items-center justify-between'>
-        <section className='max-w-7xl max-auto px-4 sm:px-6 lg:px-8 py-8'>
-          <div className='flex flex-row items-center justify-between gap-3 mb-6'>
+        <section className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
+          <div className='mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center'>
 
-            <div className='flex items-center gap-3'>
+            <div className='flex flex-wrap items-center gap-3'>
               <div className='flex items-center gap-3'>
                 <div className='h-8 w-8 rounded-lg bg-blue-100 flex items-center justify-center'>
                   <Briefcase className='h-4 w-4 text-brand' />
@@ -97,8 +97,8 @@ const Jobs = () => {
               </Badge>
             </div>
             <div>
-              <div className='flex items-center gap-1.5'>
-                <TrendingUp />
+              <div className='flex items-center gap-2 text-slate-500'>
+                <TrendingUp className='h-4 w-4' />
                 <Select value={sortBy} onValueChange={handleSortBy}>
                   <SelectTrigger>
                     <SelectValue />
