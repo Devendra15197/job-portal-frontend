@@ -8,6 +8,15 @@ import Profile from './pages/user/Profile/Profile'
 import Application from './pages/user/Applications/Application'
 import SavedJobs from './pages/user/SavedJob/SavedJobs'
 import EmployerLayout from './Layout/EmployerLayout'
+import Dashboard from './pages/employer/Dashboard/Dashboard'
+import EmployerJobs from './pages/employer/Jobs/EmployerJobs'
+import CreateJob from './pages/employer/Jobs/CreateJob'
+import EmployerApplications from './pages/employer/Applications/EmployerApplications'
+import EmployerCandidates from './pages/employer/Candidates/EmployerCandidates'
+import AiScreening from './pages/employer/AiScreening/AiScreening'
+import CompanyProfile from './pages/employer/Company/CompanyProfile'
+import Settings from './pages/employer/Settings/Settings'
+
 
 function App() {
 
@@ -28,12 +37,15 @@ function App() {
 
         {/* Employer Routes  */}
         <Route path='/employer' element={<EmployerLayout />}>
-          {/* <Route path='/employer/dashboard' element={<EmployerDashboard />} />
-          <Route path='/employer/jobs' element={<EmployerJobs />} />
-          <Route path='/employer/jobs/:id' element={<EmployerJobDetails />} />
-          <Route path='/employer/jobs/create' element={<CreateJob />} />
-          <Route path='/employer/jobs/:id/edit' element={<EditJob />} />
-          <Route path='/employer/applications' element={<EmployerApplications />} /> */}
+          <Route index element={<Dashboard />} />
+          <Route path='dashboard' element={<Dashboard />} />
+          <Route path='jobs' element={<EmployerJobs />} />
+          <Route path='jobs/create' element={<CreateJob />} />
+          <Route path='applications' element={<EmployerApplications />} />
+          <Route path='candidates' element={<EmployerCandidates />} />
+          <Route path='ai-screening' element={<AiScreening />} />
+          <Route path='company' element={<CompanyProfile />} />
+          <Route path='settings' element={<Settings />} />
         </Route>
 
         {/* admin Routes  */}

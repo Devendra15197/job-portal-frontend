@@ -1,8 +1,7 @@
 import React from 'react'
 import Sidebar from './Sidebar'
-import { href, Outlet } from 'react-router-dom'
-import { LayoutDashboard } from 'lucide-react'
-import { Briefcase, PlusCircle, FileText, Users, BrainCircuit, MessageSquare, Building2, CreditCard, Settings } from 'lucide-react'
+import { Outlet } from 'react-router-dom'
+import { LayoutDashboard, Briefcase, PlusCircle, FileText, Users, BrainCircuit, Building2, Settings } from 'lucide-react'
 
 const navigation = [
     {
@@ -35,17 +34,14 @@ const navigation = [
     },
 ]
 
-
 const EmployerLayout = () => {
     return (
         <div className='flex h-screen overflow-hidden bg-slate-50'>
+            <Sidebar navigation={navigation} />
 
-            <Sidebar navigation={navigation}></Sidebar>
-
-            <div className='flex flex-col overflow-hidden'>
-                <main className='flex-1 overflow-y-auto p-6 lg:p-8 border'></main>
+            <main className='min-w-0 flex-1 overflow-y-auto p-6 lg:p-8'>
                 <Outlet />
-            </div>
+            </main>
         </div>
     )
 }

@@ -1,4 +1,4 @@
-import { ChevronDown, Sparkles } from 'lucide-react'
+import { BriefcaseBusiness, ChevronDown } from 'lucide-react'
 import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
@@ -11,11 +11,11 @@ const Sidebar = ({ navigation = [] }) => {
                     className='flex items-center gap-3 rounded-lg outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-violet-500'
                 >
                     <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-950/50 ring-1 ring-white/10'>
-                        <Sparkles className='h-4 w-4 text-white' />
+                        <BriefcaseBusiness className='h-4 w-4 text-white' />
                     </div>
                     <div className='min-w-0'>
                         <p className='text-sm font-bold leading-tight text-white'>CareerHub.AI</p>
-                        <p className='mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500'>Employer</p>
+                        <p className='mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500'>Employer Dashboard</p>
                     </div>
                 </Link>
             </div>
