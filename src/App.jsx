@@ -7,6 +7,7 @@ import ApplyJob from './pages/user/ApplyNow/ApplyJob'
 import Profile from './pages/user/Profile/Profile'
 import Application from './pages/user/Applications/Application'
 import SavedJobs from './pages/user/SavedJob/SavedJobs'
+import EmployerLayout from './Layout/EmployerLayout'
 
 function App() {
 
@@ -26,6 +27,14 @@ function App() {
         </Route>
 
         {/* Employer Routes  */}
+        <Route path='/employer' element={<EmployerLayout />}>
+          {/* <Route path='/employer/dashboard' element={<EmployerDashboard />} />
+          <Route path='/employer/jobs' element={<EmployerJobs />} />
+          <Route path='/employer/jobs/:id' element={<EmployerJobDetails />} />
+          <Route path='/employer/jobs/create' element={<CreateJob />} />
+          <Route path='/employer/jobs/:id/edit' element={<EditJob />} />
+          <Route path='/employer/applications' element={<EmployerApplications />} /> */}
+        </Route>
 
         {/* admin Routes  */}
       </Routes>
