@@ -34,6 +34,7 @@ const Sidebar = ({ navigation = [] }) => {
                                         <NavLink
                                             key={item.name}
                                             to={item.href}
+                                            end
                                             className={({ isActive }) =>
                                                 `relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${isActive
                                                     ? 'bg-violet-500/15 text-violet-300 shadow-[inset_0_0_0_1px_rgba(139,92,246,0.12)]'
