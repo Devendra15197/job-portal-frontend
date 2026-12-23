@@ -21,7 +21,7 @@ const RecentApplicationsTable = () => {
                 </Link>
             </CardHeader>
             <CardContent>
-                <ApplicationTable applications={recent} isFullMode={true} />
+                <ApplicationTable applications={recent} isFullMode={false} />
             </CardContent>
         </Card>
     )
