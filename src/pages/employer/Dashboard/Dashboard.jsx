@@ -1,4 +1,3 @@
-import React from 'react'
 import { TrendingUp } from 'lucide-react'
 import { FileText } from 'lucide-react'
 import { UserCheck } from 'lucide-react'
@@ -7,6 +6,7 @@ import { PlusCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../../components/ui/button'
 import StatsCard from './StatsCard'
+import AiScreeningInsights from './AiScreeningInsights'
 
 const Dashboard = () => {
     const stats = [
@@ -59,6 +59,8 @@ const Dashboard = () => {
             >
                 {stats.map((stat) => <StatsCard key={stat.title} {...stat} />)}
             </section>
+
+            <AiScreeningInsights />
         </div>
     )
 }
