@@ -165,7 +165,19 @@ export const applications =
             "withdrawnAt": null,
             "withdrawnReason": null,
             "appliedAt": "2026-10-19T14:57:02.148844",
-            "updatedAt": "2026-10-19T15:02:06.81599"
+            "updatedAt": "2026-10-19T15:02:06.81599",
+            "screening": {
+                "id": 8,
+                "overallScore": 15,
+                "skillsMatchScore": 10,
+                "experienceMatchScore": 10,
+                "educationMatchScore": 10,
+                "shortlistStatus": "LOW_MATCH",
+                "summary": "The candidate has limited alignment with the Data Scientist role requirements.",
+                "matchedSkills": ["Python", "Data Analysis"],
+                "missingSkills": ["Machine Learning", "SQL", "Statistical Modeling"],
+                "strengths": ["Relevant data analysis experience", "Demonstrated interest in data science"]
+            }
         },
         {
             "id": 10,
@@ -332,6 +344,18 @@ export const applications =
             "withdrawnAt": null,
             "withdrawnReason": null,
             "appliedAt": "2026-12-12T11:11:27.691685",
-            "updatedAt": "2026-12-12T11:11:27.691746"
+            "updatedAt": "2026-12-12T11:11:27.691746",
+            "screening": {
+                "id": 10,
+                "overallScore": 70,
+                "skillsMatchScore": 75,
+                "experienceMatchScore": 70,
+                "educationMatchScore": 65,
+                "shortlistStatus": "REVIEW",
+                "summary": "The candidate shows a solid match for the Senior Java Full Stack Developer role and should be reviewed.",
+                "matchedSkills": ["Java", "Spring Boot", "React"],
+                "missingSkills": ["Microservices", "Node.js"],
+                "strengths": ["Relevant full-stack experience", "Strong framework alignment"]
+            }
         }
     ]

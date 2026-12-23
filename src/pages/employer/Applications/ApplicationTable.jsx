@@ -45,7 +45,8 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
     const candidate = application.candidate ?? {}
     const job = application.job ?? {}
     const status = application.status ?? 'PENDING'
-    const aiScore = application.aiScore ?? application.score
+    const aiScore = application.screening?.overallScore
+    const scoreColor = aiScore >= 75 ? '#16a34a' : aiScore >= 40 ? '#d97706' : '#dc2626'
 
     return (
         <TableRow>
@@ -104,10 +105,21 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
                 </Badge>
             </TableCell>
             <TableCell>
-                {typeof aiScore === 'number' ? (
-                    <span className="font-semibold tabular-nums">{aiScore}%</span>
+                {typeof aiScore === 'number' && Number.isFinite(aiScore) ? (
+                    <div
+                        role="img"
+                        aria-label={`AI score: ${aiScore}%`}
+                        className="flex size-10 items-center justify-center rounded-full p-0.75"
+                        style={{
+                            background: `conic-gradient(${scoreColor} ${Math.min(Math.max(aiScore, 0), 100)}%, var(--border) 0)`,
+                        }}
+                    >
+                        <span className="flex size-full items-center justify-center rounded-full bg-card text-[11px] font-semibold tabular-nums text-foreground">
+                            {aiScore}%
+                        </span>
+                    </div>
                 ) : (
-                    <span className="text-muted-foreground" title="No AI score in the application data">—</span>
+                    <span className="text-muted-foreground" title="No AI screening score available">—</span>
                 )}
             </TableCell>
             <TableCell className="whitespace-nowrap text-muted-foreground">
