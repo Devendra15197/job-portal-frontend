@@ -1,8 +1,23 @@
 import { useState } from 'react'
-import { ArrowRight, Star } from 'lucide-react'
+import {
+    Bot,
+    ClipboardList,
+    Eye,
+    MailCheck,
+    MoreVertical,
+    RefreshCw,
+    Star,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '../../../components/ui/dropdown-menu'
 import {
     Table,
     TableBody,
@@ -42,9 +57,10 @@ const getInitials = (name = '') =>
 
 const ApplicationTableRow = ({ application, isFullMode }) => {
     const [isStarred, setIsStarred] = useState(Boolean(application.isStarred))
+    const [isRead, setIsRead] = useState(false)
+    const [status, setStatus] = useState(application.status ?? 'PENDING')
     const candidate = application.candidate ?? {}
     const job = application.job ?? {}
-    const status = application.status ?? 'PENDING'
     const aiScore = application.screening?.overallScore
     const scoreColor = aiScore >= 75 ? '#16a34a' : aiScore >= 40 ? '#d97706' : '#dc2626'
 
@@ -65,7 +81,7 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
                     </Button>
                 </TableCell>
             )}
-            <TableCell className="min-w-52 px-5 py-3">
+            <TableCell className={`min-w-52 px-5 py-3 ${isRead ? '' : 'font-medium'}`}>
                 <div className="flex items-center gap-3">
                     {candidate.profileImage ? (
                         <img
@@ -126,12 +142,49 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
                 {formatDate(application.appliedAt)}
             </TableCell>
             <TableCell className="px-5 text-right">
-                <Button asChild variant="ghost" size="sm" className="text-primary">
-                    <Link to={`/employer/applications?application=${application.id}`}>
-                        Review
-                        <ArrowRight aria-hidden="true" className="size-4" />
-                    </Link>
-                </Button>
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={`Actions for ${candidate.fullName || 'application'}`}
+                        >
+                            <MoreVertical aria-hidden="true" className="size-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-52">
+                        <DropdownMenuItem asChild>
+                            <Link to={`/employer/applications?application=${application.id}`}>
+                                <Eye />
+                                View Details
+                            </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => setStatus('REVIEWING')}>
+                            <RefreshCw />
+                            Update Status
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            <Link to="/employer/ai-screening">
+                                <Bot />
+                                View AI Screening
+                            </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                            <ClipboardList />
+                            Summarize Notes
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => setIsStarred((starred) => !starred)}>
+                            <Star className={isStarred ? 'fill-current text-amber-500' : ''} />
+                            {isStarred ? 'Unstar Candidate' : 'Star Candidate'}
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onSelect={() => setIsRead((read) => !read)}>
+                            <MailCheck />
+                            {isRead ? 'Mark as Unread' : 'Mark as Read'}
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </TableCell>
         </TableRow>
     )
