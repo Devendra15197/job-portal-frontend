@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '../../../components/ui/button'
 import StatsCard from './StatsCard'
 import AiScreeningInsights from './AiScreeningInsights'
+import RecentApplicationsTable from './RecentApplicationsTable'
 
 const Dashboard = () => {
     const stats = [
@@ -60,7 +61,11 @@ const Dashboard = () => {
                 {stats.map((stat) => <StatsCard key={stat.title} {...stat} />)}
             </section>
 
+            {/* Ai Screening Insights  */}
             <AiScreeningInsights />
+
+            {/* Recent Application Table  */}
+            <RecentApplicationsTable />
         </div>
     )
 }
