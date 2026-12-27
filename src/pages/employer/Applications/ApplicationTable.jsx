@@ -56,14 +56,26 @@ const getInitials = (name = '') =>
         .join('')
         .toUpperCase() || '?'
 
-const ApplicationTableRow = ({ application, isFullMode }) => {
-    const [isStarred, setIsStarred] = useState(Boolean(application.isStarred))
-    const [isRead, setIsRead] = useState(false)
+const ApplicationTableRow = ({ application, isFullMode, starredIds, unreadIds, onStarChange, onReadChange }) => {
+    const [localStarred, setLocalStarred] = useState(Boolean(application.isStarred))
+    const [localRead, setLocalRead] = useState(false)
+    const isStarred = starredIds ? starredIds.has(application.id) : localStarred
+    const isRead = unreadIds ? !unreadIds.has(application.id) : localRead
     const [status, setStatus] = useState(application.status ?? 'PENDING')
     const candidate = application.candidate ?? {}
     const job = application.job ?? {}
     const aiScore = application.screening?.overallScore
     const scoreColor = aiScore >= 75 ? '#16a34a' : aiScore >= 40 ? '#d97706' : '#dc2626'
+    const toggleStar = () => {
+        const nextValue = !isStarred
+        setLocalStarred(nextValue)
+        onStarChange?.(application.id, nextValue)
+    }
+    const toggleRead = () => {
+        const nextValue = !isRead
+        setLocalRead(nextValue)
+        onReadChange?.(application.id, nextValue)
+    }
 
     return (
         <TableRow>
@@ -75,7 +87,7 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
                         size="icon-sm"
                         aria-label={isStarred ? 'Remove from starred applications' : 'Star application'}
                         aria-pressed={isStarred}
-                        onClick={() => setIsStarred((starred) => !starred)}
+                        onClick={toggleStar}
                         className={isStarred ? 'text-amber-500 hover:text-amber-600' : 'text-muted-foreground'}
                     >
                         <Star aria-hidden="true" className={isStarred ? 'size-4 fill-current' : 'size-4'} />
@@ -176,12 +188,12 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
                                 <ClipboardList />
                                 Summarize Notes
                             </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => setIsStarred((starred) => !starred)}>
+                            <DropdownMenuItem onSelect={toggleStar}>
                                 <Star className={isStarred ? 'fill-current text-amber-500' : ''} />
                                 {isStarred ? 'Unstar Candidate' : 'Star Candidate'}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onSelect={() => setIsRead((read) => !read)}>
+                            <DropdownMenuItem onSelect={toggleRead}>
                                 <MailCheck />
                                 {isRead ? 'Mark as Unread' : 'Mark as Read'}
                             </DropdownMenuItem>
@@ -200,7 +212,7 @@ const ApplicationTableRow = ({ application, isFullMode }) => {
     )
 }
 
-const ApplicationTable = ({ applications = dummyApplications, isFullMode }) => {
+const ApplicationTable = ({ applications = dummyApplications, isFullMode, starredIds, unreadIds, onStarChange, onReadChange }) => {
     if (applications.length === 0) {
         return (
             <div className="rounded-lg border border-dashed px-6 py-12 text-center">
@@ -232,6 +244,10 @@ const ApplicationTable = ({ applications = dummyApplications, isFullMode }) => {
                             key={application.id}
                             application={application}
                             isFullMode={isFullMode}
+                            starredIds={starredIds}
+                            unreadIds={unreadIds}
+                            onStarChange={onStarChange}
+                            onReadChange={onReadChange}
                         />
                     ))}
                 </TableBody>
