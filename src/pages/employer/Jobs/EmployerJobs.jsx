@@ -33,6 +33,15 @@ import {
 import { jobs as availableJobs } from '../../user/jobs/DummyJobs'
 
 const employerId = 1
+const storageKey = 'employer-job-listings'
+
+const getSavedJobs = () => {
+    try {
+        return JSON.parse(window.localStorage.getItem(storageKey) || '[]')
+    } catch {
+        return []
+    }
+}
 
 const formatEnum = (value = '') => value
     .toLowerCase()
@@ -164,7 +173,19 @@ const statusStyles = {
 const EmployerJobs = () => {
     const [activeFilter, setActiveFilter] = useState('All')
     const [searchTerm, setSearchTerm] = useState('')
-    const [jobListings, setJobListings] = useState(jobs)
+    const [jobListings, setJobListings] = useState(() => [...jobs, ...getSavedJobs()])
+
+    const updateJobListings = (update) => {
+        setJobListings((currentJobs) => {
+            const nextJobs = update(currentJobs)
+            try {
+                window.localStorage.setItem(storageKey, JSON.stringify(nextJobs.filter((job) => job.isLocal)))
+            } catch {
+                // Keep the current session usable when browser storage is unavailable.
+            }
+            return nextJobs
+        })
+    }
 
     const getStatusCount = (status) => jobListings.filter((job) => job.status === status).length
     const statusFilters = [
@@ -321,7 +342,7 @@ const EmployerJobs = () => {
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     disabled={job.status === 'Closed'}
-                                                    onSelect={() => setJobListings((currentJobs) => currentJobs.map((currentJob) => (
+                                                    onSelect={() => updateJobListings((currentJobs) => currentJobs.map((currentJob) => (
                                                         currentJob.id === job.id ? { ...currentJob, status: 'Closed' } : currentJob
                                                     )))}
                                                 >
@@ -331,7 +352,7 @@ const EmployerJobs = () => {
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem
                                                     variant="destructive"
-                                                    onSelect={() => setJobListings((currentJobs) => currentJobs.filter((currentJob) => currentJob.id !== job.id))}
+                                                    onSelect={() => updateJobListings((currentJobs) => currentJobs.filter((currentJob) => currentJob.id !== job.id))}
                                                 >
                                                     <Trash2 aria-hidden="true" />
                                                     Delete
