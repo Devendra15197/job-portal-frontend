@@ -4,9 +4,11 @@ import {
     CalendarClock,
     CirclePlus,
     Clock3,
+    Pencil,
     MapPin,
     MoreHorizontal,
     Search,
+    Trash2,
     TrendingUp,
     UsersRound,
 } from 'lucide-react'
@@ -17,6 +19,7 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '../../../components/ui/dropdown-menu'
 import {
@@ -150,17 +153,6 @@ const jobs = [
     ...sampleJobs,
 ]
 
-const getStatusCount = (status) => jobs.filter((job) => job.status === status).length
-
-const statusFilters = [
-    { label: 'All', value: 'All', count: jobs.length },
-    { label: 'Open', value: 'Open', count: getStatusCount('Open') },
-    { label: 'Draft', value: 'Draft', count: getStatusCount('Draft') },
-    { label: 'Closed', value: 'Closed', count: getStatusCount('Closed') },
-    { label: 'Expired', value: 'Expired', count: getStatusCount('Expired') },
-    { label: 'Filled', value: 'Filled', count: getStatusCount('Filled') },
-]
-
 const statusStyles = {
     Open: 'border-emerald-200 bg-emerald-50 text-emerald-700',
     Draft: 'border-amber-200 bg-amber-50 text-amber-700',
@@ -172,22 +164,33 @@ const statusStyles = {
 const EmployerJobs = () => {
     const [activeFilter, setActiveFilter] = useState('All')
     const [searchTerm, setSearchTerm] = useState('')
+    const [jobListings, setJobListings] = useState(jobs)
+
+    const getStatusCount = (status) => jobListings.filter((job) => job.status === status).length
+    const statusFilters = [
+        { label: 'All', value: 'All', count: jobListings.length },
+        { label: 'Open', value: 'Open', count: getStatusCount('Open') },
+        { label: 'Draft', value: 'Draft', count: getStatusCount('Draft') },
+        { label: 'Closed', value: 'Closed', count: getStatusCount('Closed') },
+        { label: 'Expired', value: 'Expired', count: getStatusCount('Expired') },
+        { label: 'Filled', value: 'Filled', count: getStatusCount('Filled') },
+    ]
 
     const filteredJobs = useMemo(() => {
         const query = searchTerm.trim().toLowerCase()
 
-        return jobs.filter((job) => {
+        return jobListings.filter((job) => {
             const matchesStatus = activeFilter === 'All' || job.status === activeFilter
             const matchesSearch = !query || `${job.title} ${job.category} ${job.type} ${job.mode} ${job.location}`.toLowerCase().includes(query)
             return matchesStatus && matchesSearch
         })
-    }, [activeFilter, searchTerm])
+    }, [activeFilter, jobListings, searchTerm])
 
     const statCards = [
-        { label: 'Total Jobs', value: jobs.length, icon: BriefcaseBusiness, iconClass: 'text-slate-600' },
+        { label: 'Total Jobs', value: jobListings.length, icon: BriefcaseBusiness, iconClass: 'text-slate-600' },
         { label: 'Active (Open)', value: getStatusCount('Open'), icon: TrendingUp, iconClass: 'text-emerald-600' },
         { label: 'Drafts', value: getStatusCount('Draft'), icon: Clock3, iconClass: 'text-amber-600' },
-        { label: 'Total Applicants', value: jobs.reduce((total, job) => total + job.applicants, 0), icon: UsersRound, iconClass: 'text-violet-600' },
+        { label: 'Total Applicants', value: jobListings.reduce((total, job) => total + job.applicants, 0), icon: UsersRound, iconClass: 'text-violet-600' },
     ]
 
     return (
@@ -311,10 +314,27 @@ const EmployerJobs = () => {
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
                                                 <DropdownMenuItem asChild>
-                                                    <Link to="/employer/applications">View applicants</Link>
+                                                    <Link to={`/employer/jobs/create?job=${job.id}`}>
+                                                        <Pencil aria-hidden="true" />
+                                                        Edit
+                                                    </Link>
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem asChild>
-                                                    <Link to={`/employer/jobs/create?job=${job.id}`}>Edit job</Link>
+                                                <DropdownMenuItem
+                                                    disabled={job.status === 'Closed'}
+                                                    onSelect={() => setJobListings((currentJobs) => currentJobs.map((currentJob) => (
+                                                        currentJob.id === job.id ? { ...currentJob, status: 'Closed' } : currentJob
+                                                    )))}
+                                                >
+                                                    <BriefcaseBusiness aria-hidden="true" />
+                                                    Close
+                                                </DropdownMenuItem>
+                                                <DropdownMenuSeparator />
+                                                <DropdownMenuItem
+                                                    variant="destructive"
+                                                    onSelect={() => setJobListings((currentJobs) => currentJobs.filter((currentJob) => currentJob.id !== job.id))}
+                                                >
+                                                    <Trash2 aria-hidden="true" />
+                                                    Delete
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
