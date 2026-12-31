@@ -16,6 +16,12 @@ import EmployerCandidates from './pages/employer/Candidates/EmployerCandidates'
 import AiScreening from './pages/employer/AiScreening/AiScreening'
 import CompanyProfile from './pages/employer/Company/CompanyProfile'
 import Settings from './pages/employer/Settings/Settings'
+import AdminLayout from './Layout/AdminLayout'
+import AdminDashboard from './pages/admin/AdminDashboard'
+import Users from './pages/admin/Users'
+import Companies from './pages/admin/Companies'
+import JobMetadata from './pages/admin/JobMetadata'
+import AdminSettings from './pages/admin/AdminSettings'
 
 
 function App() {
@@ -49,6 +55,13 @@ function App() {
         </Route>
 
         {/* admin Routes  */}
+        <Route path='/admin' element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path='users' element={<Users />} />
+          <Route path='companies' element={<Companies />} />
+          <Route path='job-metadata' element={<JobMetadata />} />
+          <Route path='settings' element={<AdminSettings />} />
+        </Route>
       </Routes>
     </div>
   )
